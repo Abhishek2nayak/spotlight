@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=440, initial-scale=1.0" />
+  <title>Spotlight Promo Tile</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 440px;
+      height: 280px;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .card {
+      width: 440px;
+      height: 280px;
+      background: linear-gradient(135deg, #0a0a1a 0%, #0d1b4b 50%, #1a0a3d 100%);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 36px 40px;
+      overflow: hidden;
+    }
+
+    /* Background glow blobs */
+    .blob1 {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(0, 102, 255, 0.18) 0%, transparent 70%);
+      top: -80px;
+      right: -40px;
+      border-radius: 50%;
+    }
+
+    .blob2 {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(120, 0, 255, 0.15) 0%, transparent 70%);
+      bottom: -60px;
+      left: 60px;
+      border-radius: 50%;
+    }
+
+    /* Grid dots background */
+    .dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Top: icon + name */
+    .top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .icon {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, #0066ff, #7000ff);
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(0, 102, 255, 0.4);
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .name {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.3px;
+    }
+
+    .tagline {
+      font-size: 11px;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* Main headline */
+    .headline {
+      font-size: 17px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.92);
+      line-height: 1.45;
+      margin-bottom: 20px;
+      position: relative;
+      max-width: 280px;
+    }
+
+    .headline span {
+      color: #4d9fff;
+    }
+
+    /* Feature pills */
+    .pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .pill {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 20px;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: rgba(255,255,255,0.7);
+      font-weight: 500;
+    }
+
+    .pill-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #0066ff;
+      flex-shrink: 0;
+    }
+
+    /* Keyboard shortcut badge — right side */
+    .shortcut-badge {
+      position: absolute;
+      right: 40px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shortcut-label {
+      font-size: 9px;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .keys {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .key-row {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    kbd {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-bottom: 2px solid rgba(255,255,255,0.25);
+      border-radius: 6px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-weight: 600;
+      color: rgba(255,255,255,0.8);
+      min-width: 28px;
+      text-align: center;
+    }
+
+    .key-plus {
+      color: rgba(255,255,255,0.25);
+      font-size: 10px;
+    }
+
+    .platform-label {
+      font-size: 9px;
+      color: rgba(255,255,255,0.25);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="dots"></div>
+    <div class="blob1"></div>
+    <div class="blob2"></div>
+
+    <!-- Left content -->
+    <div class="top">
+      <div class="icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+          stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </div>
+      <div class="brand">
+        <div class="name">Spotlight</div>
+        <div class="tagline">Browser Command Palette</div>
+      </div>
+    </div>
+
+    <div class="headline">
+      Search <span>tabs &amp; bookmarks</span><br/>instantly — no mouse needed.
+    </div>
+
+    <div class="pills">
+      <div class="pill"><div class="pill-dot"></div>Tab Switcher</div>
+      <div class="pill"><div class="pill-dot"></div>Bookmark Search</div>
+      <div class="pill"><div class="pill-dot"></div>Web Search</div>
+    </div>
+
+    <!-- Right: shortcut -->
+    <div class="shortcut-badge">
+      <div class="shortcut-label">Open with</div>
+      <div class="keys">
+        <div class="key-row">
+          <kbd>Ctrl</kbd>
+          <span class="key-plus">+</span>
+          <kbd>Shift</kbd>
+          <span class="key-plus">+</span>
+          <kbd>Space</kbd>
+        </div>
+        <div class="platform-label">Windows / Linux</div>
+        <div class="key-row" style="margin-top:4px">
+          <kbd>⌘</kbd>
+          <span class="key-plus">+</span>
+          <kbd>⇧</kbd>
+          <span class="key-plus">+</span>
+          <kbd>Space</kbd>
+        </div>
+        <div class="platform-label">Mac</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
